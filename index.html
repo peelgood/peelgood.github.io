@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-look="hero">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The site's name appears three times: here, in the top bar and in the footer. Search for "Peel Good" to change it. -->
+<title>Peel Good: look after the body you live in</title>
+<meta name="description" content="Plain, checked health basics: food, sleep, movement, stress, coaching, prevention and living with a long-term condition.">
+<meta name="theme-color" content="#05261b">
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="preload" href="fonts/delagothicone.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/orange.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#food">Skip to the basics</a>
+
+<header class="nav glass">
+  <a class="name" href="#top">Peel Good</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Sections">
+    <a href="#food">Natural health</a>
+    <a href="#coaching">Coaching</a>
+    <a href="#prevention">Prevention</a>
+    <a href="#conditions">Long-term conditions</a>
+    <a class="go" href="#today">Fill your slice</a>
+  </nav>
+</header>
+
+<!-- One slice rolls through the page and changes fruit. site.js moves it. -->
+<div class="fruit" aria-hidden="true">
+  <img src="img/orange.webp" width="1200" height="1200" alt="">
+  <img src="img/blood.webp" width="1200" height="1200" alt="">
+  <img src="img/lime.webp" width="1200" height="1200" alt="">
+  <img src="img/lemon.webp" width="1200" height="1200" alt="">
+  <img src="img/grapefruit.webp" width="1200" height="1200" alt="">
+</div>
+
+<main id="top">
+  <section class="hero" data-look="hero">
+    <h1 data-blur>Look after <b>the body</b> you live in.</h1>
+    <div class="intro glass" data-blur>
+      <p>Food. Sleep. Movement. Calm. Fresh air. The basics are simple, and they add up.</p>
+      <div class="links">
+        <a class="btn" href="#food">Start with the basics</a>
+        <a class="btn quiet" href="#today">Fill your slice</a>
+      </div>
+      <p class="note">General information, not medical advice.</p>
+    </div>
+    <img class="still" src="img/orange.webp" width="1200" height="1200" alt="">
+  </section>
+
+  <section class="topic" id="food" data-look="food">
+    <div class="text">
+      <h2 data-blur>Eat real food.</h2>
+      <div class="glass">
+        <p class="lead" data-blur>Vegetables, fruit, beans, nuts and whole grains. Most of the plate, most of the time.</p>
+        <ul data-blur>
+          <li><strong>400 grams</strong> of fruit and vegetables a day. Frozen and canned count too, without added salt or sugar.</li>
+          <li><strong>Under 5 grams</strong> of salt a day, about a teaspoon.</li>
+          <li><strong>Whole grains</strong> over white, for the fiber.</li>
+        </ul>
+        <p class="src" data-blur><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO on healthy diets</a></p>
+      </div>
+    </div>
+    <img class="still" src="img/orange.webp" width="1200" height="1200" loading="lazy" alt="">
+  </section>
+
+  <section class="topic" id="sleep" data-look="sleep">
+    <div class="text">
+      <h2 data-blur>Sleep like it matters.</h2>
+      <div class="glass">
+        <p class="lead" data-blur>It does. Most adults need 7 to 9 hours a night.</p>
+        <ul data-blur>
+          <li><strong>Same time</strong> to bed and up, weekends included.</li>
+          <li><strong>Quiet, cool, dark</strong> room. Screens off for the last hour.</li>
+          <li><strong>Coffee early.</strong> Caffeine can hang around for up to 8 hours.</li>
+        </ul>
+        <p class="src" data-blur><a href="https://www.nhlbi.nih.gov/health/sleep/how-much-sleep">NIH on hours</a> <a href="https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits">NIH on sleep habits</a></p>
+      </div>
+    </div>
+    <img class="still" src="img/blood.webp" width="1200" height="1200" loading="lazy" alt="">
+  </section>
+
+  <section class="topic" id="movement" data-look="movement">
+    <div class="text">
+      <h2 data-blur>Move your way.</h2>
+      <div class="glass">
+        <p class="lead" data-blur>Walk, dance, dig, swim. If it makes you breathe faster, it counts.</p>
+        <ul data-blur>
+          <li><strong>150 minutes</strong> of moderate activity a week. That's about 20 a day.</li>
+          <li><strong>2 days a week,</strong> work your muscles: weights, push-ups, heavy gardening.</li>
+          <li><strong>Sit less.</strong> Some movement beats none.</li>
+        </ul>
+        <p class="src" data-blur><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">WHO on activity</a> <a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/">NHS guidelines for adults</a></p>
+      </div>
+    </div>
+    <img class="still" src="img/lime.webp" width="1200" height="1200" loading="lazy" alt="">
+  </section>
+
+  <section class="topic" id="stress" data-look="stress">
+    <div class="text">
+      <h2 data-blur>Let some of it go.</h2>
+      <div class="glass">
+        <p class="lead" data-blur>A little stress is normal. Too much, for too long, wears on body and mind.</p>
+        <ul data-blur>
+          <li><strong>Breathe slowly</strong> and deeply for a few minutes.</li>
+          <li><strong>Keep a routine</strong> for meals, sleep and time with people.</li>
+          <li><strong>Talk to someone.</strong> If you're struggling to cope, ask a health professional for help.</li>
+        </ul>
+        <p class="src" data-blur><a href="https://www.who.int/news-room/questions-and-answers/item/stress">WHO on stress</a> <a href="https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health">NIH on mental health</a></p>
+      </div>
+    </div>
+    <img class="still" src="img/lemon.webp" width="1200" height="1200" loading="lazy" alt="">
+  </section>
+
+  <section class="topic" id="outdoors" data-look="outdoors">
+    <div class="text">
+      <h2 data-blur>Get outside.</h2>
+      <div class="glass">
+        <p class="lead" data-blur>A park, a beach, a tree-lined street. Green counts, even in small doses.</p>
+        <ul data-blur>
+          <li><strong>2 hours a week</strong> in nature went with better health and well-being in a study of about 20,000 people. It shows a link, not proof.</li>
+          <li><strong>Mind the sun.</strong> Find shade when it's strongest, cover up and use SPF 30 or higher.</li>
+        </ul>
+        <p class="src" data-blur><a href="https://pubmed.ncbi.nlm.nih.gov/31197192/">The nature study</a> <a href="https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/">NHS on sun safety</a></p>
+      </div>
+    </div>
+    <img class="still" src="img/grapefruit.webp" width="1200" height="1200" loading="lazy" alt="">
+  </section>
+
+  <section class="natural" data-look="natural">
+    <h2 data-blur>Natural is not the same as <b>safe.</b></h2>
+    <div>
+      <p data-blur>Some herbs and supplements can cause harm or clash with medicines. Tell your doctor or pharmacist what you take.</p>
+      <p data-blur>Good habits work alongside treatment. They don't replace it, so never stop a medicine without talking to whoever prescribed it.</p>
+      <p class="src" data-blur><a href="https://www.nccih.nih.gov/health/know-science/natural-doesnt-mean-better">NIH: natural doesn't mean safer</a> <a href="https://www.nccih.nih.gov/health/are-you-considering-a-complementary-health-approach">NIH: questions to ask first</a></p>
+    </div>
+  </section>
+
+  <section class="coaching" id="coaching" data-look="coaching">
+    <h2><span class="from-left">You drive.</span> <span class="from-right">A coach rides along.</span></h2>
+    <p class="lead" data-blur>Health coaching is regular conversation with someone trained to help you change habits. You choose the goals. They help you reach them.</p>
+    <ol>
+      <li class="glass" data-blur><h3>Talk</h3><p>Where you are now, what matters to you and what gets in the way.</p></li>
+      <li class="glass" data-blur><h3>Pick</h3><p>One goal that's yours, small enough to start this week.</p></li>
+      <li class="glass" data-blur><h3>Try</h3><p>Put it into real life, with a plan for the bad days.</p></li>
+      <li class="glass" data-blur><h3>Tweak</h3><p>Check in, keep what worked and change what didn't.</p></li>
+    </ol>
+    <div class="facts">
+      <div data-blur><h3>What it isn't</h3><p>A coach doesn't diagnose, prescribe or change your medicine. That stays with your doctor, nurse or pharmacist. Before you start, ask about training, experience and cost.</p></div>
+      <div data-blur><h3>Does it work?</h3><p>It can help. A review of 30 trials in people with long-term conditions found gains in quality of life, confidence and depression. The reviewers rated most of that evidence as low or very low certainty.</p>
+      <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10964774/">The review</a> <a href="https://www.england.nhs.uk/long-read/health-coaching/">NHS England on coaching</a></p></div>
+    </div>
+  </section>
+
+  <section class="prevention" id="prevention" data-look="prevention">
+    <img class="float one" src="img/lime.webp" width="1200" height="1200" loading="lazy" alt="">
+    <img class="float two" src="img/lemon.webp" width="1200" height="1200" loading="lazy" alt="">
+    <h2 data-blur>Get ahead of it.</h2>
+    <p class="lead" data-blur>Most heart disease and strokes, and many cases of type 2 diabetes, can be prevented. Not all illness can, and getting sick is not a failure.</p>
+    <div class="bento">
+      <article class="glass habits" data-blur>
+        <h3>Habits</h3>
+        <ul>
+          <li><strong>Don't smoke.</strong> If you do, counselling plus medicine can more than double your chance of quitting.</li>
+          <li><strong>Drink less alcohol.</strong> Even low levels carry some risk.</li>
+          <li><strong>Eat well and move.</strong> Both protect your heart.</li>
+        </ul>
+        <p class="src"><a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)">WHO on heart disease</a> <a href="https://www.who.int/news-room/fact-sheets/detail/diabetes">WHO on diabetes</a> <a href="https://www.who.int/news-room/fact-sheets/detail/tobacco">WHO on tobacco</a> <a href="https://www.who.int/news-room/fact-sheets/detail/alcohol">WHO on alcohol</a></p>
+      </article>
+      <article class="glass checkups" data-blur>
+        <h3>Check-ups</h3>
+        <p>High blood pressure usually has no symptoms. A quick, painless check is the only way to know.</p>
+        <p>Ask about cholesterol and blood sugar while you're there.</p>
+        <p class="src"><a href="https://www.who.int/news-room/fact-sheets/detail/hypertension">WHO on blood pressure</a> <a href="https://www.nhs.uk/tests-and-treatments/nhs-health-check/">What the NHS check covers</a></p>
+      </article>
+      <article class="glass vaccines" data-blur>
+        <h3>Vaccines</h3>
+        <p>They teach your body to fight a germ before you meet it. They aren't just for children.</p>
+        <p>Which ones you need depends on your age, your health and where you live. Ask if you're up to date.</p>
+        <p class="src"><a href="https://medlineplus.gov/vaccines.html">NIH on vaccines</a> <a href="https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/">NHS vaccine list</a></p>
+      </article>
+      <article class="glass screenings" data-blur>
+        <h3>Screenings</h3>
+        <p>They look for trouble before you feel it. These are United States ages for people at average risk, unless noted. Other countries differ.</p>
+        <dl>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening">Blood pressure</a></dt><dd>18 and up</dd></div>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening">Cervical cancer</a></dt><dd>21 to 65</dd></div>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes">Type 2 diabetes</a> <small>with overweight or obesity</small></dt><dd>35 to 70</dd></div>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening">Breast cancer</a> <small>women, every 2 years</small></dt><dd>40 to 74</dd></div>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening">Bowel cancer</a></dt><dd>45 to 75</dd></div>
+          <div><dt><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening">Lung cancer</a> <small>heavy smoking, now or in the past 15 years</small></dt><dd>50 to 80</dd></div>
+        </dl>
+        <p>Every test has pros and cons. Family history can change when you should start, so ask.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="conditions" id="conditions" data-look="conditions">
+    <h2 data-blur>Living with it. <b>Still living.</b></h2>
+    <p class="lead" data-blur>A long-term condition needs a care team, a plan and treatment that suits you. Daily habits help all three do their job.</p>
+    <div class="list">
+      <details style="--c:#ffb22e" open>
+        <summary><h3>Type 2 diabetes</h3></summary>
+        <div>
+          <p>Your body doesn't make enough insulin or doesn't use it well, so sugar builds up in your blood.</p>
+          <ul>
+            <li>Eat well, move and take any medicine you're prescribed.</li>
+            <li>Check your blood sugar as your care team suggests.</li>
+            <li>Look over your feet every day for cuts, sores or swelling.</li>
+          </ul>
+          <p class="ask"><strong>Ask about</strong> your A1C goal, blood pressure, cholesterol, and eye, foot and kidney checks.</p>
+          <p class="src"><a href="https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes">NIH on managing diabetes</a> <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems">NIH on foot care</a></p>
+        </div>
+      </details>
+      <details style="--c:#ff8d7a">
+        <summary><h3>High blood pressure</h3></summary>
+        <div>
+          <p>Your blood pushes too hard on your vessels. You can feel fine and still have it.</p>
+          <ul>
+            <li>Eat less salt, move more and don't smoke.</li>
+            <li>Take your medicine every day as prescribed, even when you feel well.</li>
+            <li>Learn to check your pressure at home if your care team suggests it.</li>
+          </ul>
+          <p class="ask"><strong>Ask about</strong> your target. For most people WHO puts it under 140/90, but yours may be lower.</p>
+          <p class="src"><a href="https://www.who.int/news-room/fact-sheets/detail/hypertension">WHO on blood pressure</a> <a href="https://www.nhlbi.nih.gov/health/high-blood-pressure/living-with">NIH on living with it</a></p>
+        </div>
+      </details>
+      <details style="--c:#ff9fb0">
+        <summary><h3>Heart disease</h3></summary>
+        <div>
+          <p>Often the arteries that feed your heart have narrowed. Treatment and habits both lower the risk of a heart attack.</p>
+          <ul>
+            <li>Don't skip or change a dose unless your care team says so.</li>
+            <li>Tell them about supplements and over-the-counter medicines.</li>
+            <li>Know the signs of a heart attack, and what to do.</li>
+          </ul>
+          <p class="ask"><strong>Ask about</strong> cardiac rehab: supervised exercise shown to lower the risk of hospital stays and death.</p>
+          <p class="src"><a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease/living-with">NIH on living with heart disease</a> <a href="https://www.nhs.uk/conditions/heart-attack/">NHS on heart attacks</a></p>
+        </div>
+      </details>
+      <details style="--c:#8fe0cf">
+        <summary><h3>Asthma</h3></summary>
+        <div>
+          <p>Your airways swell and tighten. It can't be cured, but good treatment can keep symptoms away.</p>
+          <ul>
+            <li>Use your inhalers the way you were shown.</li>
+            <li>Learn your triggers: smoke, pollen, dust, pets, cold air.</li>
+            <li>Keep a written action plan for the days it gets worse.</li>
+          </ul>
+          <p class="ask"><strong>Ask about</strong> a yearly review and a check of your inhaler technique.</p>
+          <p class="src"><a href="https://www.nhs.uk/conditions/asthma/">NHS on asthma</a> <a href="https://www.who.int/news-room/fact-sheets/detail/asthma">WHO on asthma</a></p>
+        </div>
+      </details>
+      <details style="--c:#cfb9ff">
+        <summary><h3>Arthritis</h3></summary>
+        <div>
+          <p>Pain, swelling and stiffness in the joints. There are many types, and they need different treatment.</p>
+          <ul>
+            <li>Keep moving. Exercise builds the muscles that support your joints.</li>
+            <li>Start gently and build up.</li>
+            <li>If you carry extra weight, losing some can ease osteoarthritis.</li>
+          </ul>
+          <p class="ask"><strong>Ask about</strong> which type you have, and about physiotherapy.</p>
+          <p class="src"><a href="https://www.nhs.uk/conditions/arthritis/">NHS on arthritis</a> <a href="https://www.who.int/news-room/fact-sheets/detail/osteoarthritis">WHO on osteoarthritis</a></p>
+        </div>
+      </details>
+    </div>
+    <p class="urgent" data-blur><strong>Chest pain, trouble breathing, or sudden weakness in the face, arm or leg?</strong> Call your local emergency number now.</p>
+  </section>
+
+  <section class="today" id="today" data-look="today">
+    <div class="plate">
+      <svg class="slice" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+      <p class="count" role="status"></p>
+    </div>
+    <div>
+      <h2 data-blur>Fill your slice.</h2>
+      <p class="lead" data-blur>Pick a few habits. Tick them off and watch it fill. Tomorrow you get a fresh one.</p>
+      <noscript><p>The habit picker needs JavaScript.</p></noscript>
+      <div class="picker" hidden>
+        <ul class="ticks" aria-label="Today's habits"></ul>
+        <div class="tools">
+          <button class="btn quiet edit" type="button" aria-expanded="false" aria-controls="choices">Change habits</button>
+          <button class="plain clear" type="button">Erase everything</button>
+        </div>
+        <div class="choices" id="choices" role="group" aria-label="Choose up to 6 habits" hidden></div>
+        <h3>Last 7 days</h3>
+        <ol class="week"></ol>
+        <p class="note">Saved only in this browser. Nothing is sent anywhere.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-look="today">
+  <p class="name">Peel Good</p>
+  <p>This site gives general information. It isn't medical advice and can't replace a doctor, nurse or pharmacist who knows you. Facts were checked against the linked sources in December 2026.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
