@@ -13,14 +13,46 @@ const seen = new IntersectionObserver((entries) => {
     seen.unobserve(e.target)
   }
 }, { rootMargin: '0px 0px -8% 0px' })
+if (!calm) {
+  // headings land one word at a time
+  document.querySelectorAll('h1[data-blur], h2[data-blur]').forEach((heading) => {
+    const texts = []
+    const walk = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+    while (walk.nextNode()) texts.push(walk.currentNode)
+    let n = 0
+    for (const text of texts) {
+      text.replaceWith(...text.data.split(/(\s+)/).filter(Boolean).map((part) => {
+        if (!part.trim()) return part
+        const word = document.createElement('span')
+        word.className = 'word'
+        word.textContent = part
+        word.style.setProperty('--n', n++)
+        return word
+      }))
+    }
+    heading.classList.add('split')
+  })
+  document.querySelectorAll('.topic .text > .glass').forEach((el) => { el.classList.add('panel'); seen.observe(el) })
+  document.querySelectorAll('.topic ul').forEach((ul) => [...ul.children].forEach((li, i) => li.style.setProperty('--n', i)))
+  // a highlight follows the pointer across the glass
+  document.querySelectorAll('.glass').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const box = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${e.clientX - box.left}px`)
+    el.style.setProperty('--my', `${e.clientY - box.top}px`)
+  }))
+}
 document.querySelectorAll('[data-blur]').forEach((el) => seen.observe(el))
 document.querySelectorAll('.coaching ol li').forEach((el, i) => el.style.setProperty('--i', i))
 
 const theme = document.querySelector('meta[name=theme-color]')
+let onLook = () => {} // set below when motion is on
+let splash = () => {}
 const looks = new IntersectionObserver((entries) => {
   for (const e of entries) {
     if (!e.isIntersecting) continue
+    if (root.dataset.look === e.target.dataset.look) continue
     root.dataset.look = e.target.dataset.look
+    onLook(e.target)
     theme.content = getComputedStyle(root).getPropertyValue('--bg').trim()
   }
 }, { rootMargin: '-50% 0px -50% 0px' })
@@ -42,60 +74,198 @@ addEventListener('keydown', (e) => {
   menu.focus()
 })
 
-// ---- the slice: rises in the hero, sits beside each topic, then rolls away ----
+// ---- the slice: bursts up in the hero, bounces beside each topic, then rolls away ----
 if (!calm) {
   root.classList.add('live')
   const fruit = document.querySelector('.fruit')
   const slices = [...fruit.children]
   const title = document.querySelector('h1')
   const topics = [...document.querySelectorAll('.topic')]
+  const JUICE = ['#ff7a00', '#ff2d55', '#7ed321', '#ffd91a', '#ff4d6d']
 
   // on phones the whole topic is one pane of glass, so text stays readable over the fruit
   const panes = () => topics.forEach((t) => t.querySelector('.text').classList.toggle('glass', phone.matches))
   phone.addEventListener('change', panes)
   panes()
 
-  const draw = () => {
+  // each value chases its target like a weight on a spring, so it overshoots and settles
+  const spring = (stiffness, damping) => ({ at: 0, to: 0, speed: 0, stiffness, damping })
+  const x = spring(130, 15)
+  const y = spring(130, 15)
+  const turn = spring(70, 11)
+  const zoom = spring(190, 13)
+  const springs = [x, y, turn, zoom]
+  const step = (s, dt) => {
+    s.speed += ((s.to - s.at) * s.stiffness - s.speed * s.damping) * dt
+    s.at += s.speed * dt
+  }
+
+  let current = 0 // which fruit is on show
+  let gone = false
+  const fan = slices.map((_, i) => (i ? 0 : 1)) // how far each fruit has fanned in, 0 to 1
+
+  const aim = () => {
     const w = root.clientWidth
     const h = innerHeight
     const size = fruit.offsetWidth
-    const tops = topics.map((t) => t.getBoundingClientRect().top)
+    const top = topics[0].getBoundingClientRect().top
     const end = topics.at(-1).getBoundingClientRect().bottom
-    const arrive = ease(clamp(1 - tops[0] / h)) // 0 in the hero, 1 beside the first topic
+    const arrive = ease(clamp(1 - top / h)) // 0 in the hero, 1 beside the first topic
     const leave = ease(clamp((h * 0.95 - end) / (h * 0.8)))
     const start = Math.max(w * 0.9, h * 1.05) / size
     const rest = phone.matches ? { x: w * 0.5, y: h * 0.34 } : { x: w * 0.75, y: h * 0.54 }
-    const x = mix(mix(w / 2, rest.x, arrive), -size * 0.7, leave)
     const under = title.offsetTop + title.offsetHeight + (phone.matches ? 10 : 34) + size * start / 2 // just below the title
-    const y = mix(under, rest.y, arrive)
-    fruit.style.opacity = leave === 1 ? 0 : 1
-    if (leave === 1) return
-    const turn = scrollY / h * 62 - leave * 200
-    fruit.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) rotate(${turn}deg) scale(${mix(start, 1, arrive)})`
+    x.to = mix(mix(w / 2, rest.x, arrive), -size * 0.8, leave)
+    y.to = mix(under, rest.y, arrive)
+    zoom.to = mix(start, 1, arrive)
+    turn.to = scrollY / h * 80 + current * 50 - leave * 260
+    gone = leave === 1
+  }
+
+  const drawFruit = () => {
+    const size = fruit.offsetWidth
+    const hidden = gone && x.at < -size * 0.6
+    fruit.style.opacity = hidden ? 0 : 1
+    if (hidden) return
+    // stretches the way it is moving, like something soft
+    const pull = Math.max(-0.1, Math.min(0.1, (Math.abs(y.speed) - Math.abs(x.speed)) / 14000))
+    const scale = Math.max(0, zoom.at)
+    fruit.style.transform = `translate(${x.at - size / 2}px, ${y.at - size / 2}px) scale(${scale * (1 - pull)}, ${scale * (1 + pull)}) rotate(${turn.at}deg)`
     // the next fruit fans in over the last one, like a clock hand going round
-    let shown = 0
+    const full = fan.lastIndexOf(1)
     slices.forEach((img, i) => {
-      if (!i) return
-      const p = clamp((h * 0.85 - tops[i]) / (h * 0.7))
-      img.style.visibility = p > 0 ? 'visible' : 'hidden'
+      const p = ease(fan[i])
+      img.style.visibility = i >= full && p > 0 ? 'visible' : 'hidden'
       const mask = p > 0 && p < 1 ? `conic-gradient(#000 ${p * 360}deg, transparent ${p * 360 + 0.6}deg)` : 'none'
       img.style.webkitMaskImage = mask
       img.style.maskImage = mask
-      if (p === 1) shown = i
     })
-    slices.forEach((img, i) => { if (i < shown) img.style.visibility = 'hidden' })
-    slices[0].style.visibility = shown ? 'hidden' : 'visible'
   }
-  let queued = false
-  const queue = () => {
-    if (queued) return
-    queued = true
-    requestAnimationFrame(() => { queued = false; draw() })
+
+  // ---- juice ----
+  const canvas = document.createElement('canvas')
+  canvas.className = 'juice'
+  canvas.setAttribute('aria-hidden', 'true')
+  fruit.after(canvas)
+  const ctx = canvas.getContext('2d')
+  let drops = []
+  const fit = () => {
+    const sharp = Math.min(devicePixelRatio, phone.matches ? 1.5 : 2)
+    canvas.width = innerWidth * sharp
+    canvas.height = innerHeight * sharp
+    ctx.setTransform(sharp, 0, 0, sharp, 0, 0)
   }
-  addEventListener('scroll', queue, { passive: true })
-  addEventListener('resize', queue)
-  addEventListener('load', queue)
-  draw()
+  fit()
+  splash = (cx, cy, radius, colors, amount) => {
+    for (let i = 0; i < amount; i++) {
+      const a = Math.random() * Math.PI * 2
+      const v = 350 + Math.random() * 950
+      drops.push({
+        x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius,
+        vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260,
+        r: 3 + Math.random() ** 2 * 15, life: 1, color: colors[i % colors.length],
+      })
+    }
+    drops = drops.slice(-160)
+    wake()
+  }
+  const drawJuice = (dt) => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight)
+    drops = drops.filter((d) => d.life > 0 && d.y < innerHeight + 60)
+    for (const d of drops) {
+      d.vy += 2300 * dt
+      d.x += d.vx * dt
+      d.y += d.vy * dt
+      d.life -= dt * 0.85
+      const r = d.r * Math.min(1, d.life * 2.5)
+      if (r <= 0) continue
+      const long = 1 + Math.min(1.3, Math.hypot(d.vx, d.vy) / 1100)
+      ctx.save()
+      ctx.translate(d.x, d.y)
+      ctx.rotate(Math.atan2(d.vy, d.vx))
+      ctx.fillStyle = d.color
+      ctx.beginPath()
+      ctx.ellipse(0, 0, r * long, r / Math.sqrt(long), 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = 'rgb(255 255 255 / .6)'
+      ctx.beginPath()
+      ctx.ellipse(r * 0.3, -r * 0.25, r * 0.35, r * 0.16, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+  }
+
+  // ---- one loop, which sleeps when nothing moves ----
+  let last = 0
+  let running = false
+  const frame = (now) => {
+    const dt = Math.min(0.04, Math.max(0.001, (now - last) / 1000))
+    last = now
+    aim()
+    for (let i = 0; i < 4; i++) springs.forEach((s) => step(s, dt / 4))
+    let fanning = false
+    fan.forEach((p, i) => {
+      if (!i) return
+      const to = i <= current ? 1 : 0
+      fan[i] = to > p ? Math.min(1, p + dt / 0.5) : Math.max(0, p - dt / 0.5)
+      if (fan[i] !== to) fanning = true
+    })
+    drawFruit()
+    drawJuice(dt)
+    const still = springs.every((s) => Math.abs(s.to - s.at) < 0.002 * (s === zoom ? 1 : 100) && Math.abs(s.speed) < (s === zoom ? 0.01 : 1))
+    if (still && !fanning && !drops.length) { running = false; return }
+    requestAnimationFrame(frame)
+  }
+  function wake() {
+    if (running) return
+    running = true
+    last = performance.now()
+    requestAnimationFrame(frame)
+  }
+
+  // ---- the beat: a new section floods the screen with color as the fruit kicks and splashes ----
+  let base = getComputedStyle(root).getPropertyValue('--bg').trim()
+  root.style.backgroundColor = base
+  onLook = (section) => {
+    const topic = topics.indexOf(section)
+    const before = current
+    if (topic >= 0) current = topic
+    else current = section.classList.contains('hero') ? 0 : topics.length - 1
+    const beside = topic >= 0 && !gone
+    const [cx, cy] = beside ? [x.at, y.at] : [innerWidth / 2, innerHeight]
+    const color = getComputedStyle(root).getPropertyValue('--bg').trim()
+    const wash = document.createElement('div')
+    wash.className = 'wash'
+    wash.style.backgroundColor = color
+    canvas.before(wash)
+    const reach = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy))
+    wash.animate(
+      { clipPath: [`circle(0px at ${cx}px ${cy}px)`, `circle(${reach}px at ${cx}px ${cy}px)`] },
+      { duration: 650, easing: 'cubic-bezier(.3, .7, .2, 1)' },
+    ).onfinish = () => { root.style.backgroundColor = color; wash.remove() }
+    if (beside) {
+      zoom.speed += 3.4
+      turn.speed += current < before ? -420 : 420
+      splash(x.at, y.at, fruit.offsetWidth * 0.4, [JUICE[current], JUICE[current], '#fff4d6'], phone.matches ? 26 : 46)
+    }
+    wake()
+  }
+
+  addEventListener('scroll', wake, { passive: true })
+  addEventListener('resize', () => { fit(); wake() })
+  addEventListener('load', wake)
+
+  // first look: the fruit springs up from below once its picture is ready
+  aim()
+  springs.forEach((s) => { s.at = s.to })
+  if (scrollY < innerHeight / 2) {
+    y.at += innerHeight * 0.9
+    zoom.at *= 0.35
+    turn.at -= 200
+  }
+  drawFruit()
+  slices[0].decode().catch(() => {}).then(wake)
+  slices.slice(1).forEach((img) => img.decode().catch(() => {}))
 }
 
 // ---- habit picker, kept in this browser only ----
@@ -168,6 +338,7 @@ function drawSlice() {
   const n = colors.filter(Boolean).length
   const text = n === colors.length ? 'Full slice. Nice work.' : n ? `${n} of ${colors.length} done today` : 'Nothing yet. Start small.'
   if (count.textContent !== text) count.textContent = text
+  slice.classList.toggle('full', n === colors.length)
 }
 
 function drawWeek() {
@@ -210,6 +381,12 @@ function drawTicks() {
       e.currentTarget.setAttribute('aria-pressed', today().done.includes(id))
       drawSlice()
       drawWeek()
+      const { done } = today()
+      if (!done.includes(id)) return
+      const box = slice.getBoundingClientRect()
+      const full = done.length === data.mine.length
+      splash(box.left + box.width / 2, box.top + box.height / 2, box.width * 0.42,
+        full ? done.map((d) => HABITS[d][1]) : [HABITS[id][1]], full ? 110 : 26)
     }))
     return li
   }))
