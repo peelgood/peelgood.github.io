@@ -100,9 +100,12 @@ if (!calm) {
     s.at += s.speed * dt
   }
 
-  let current = 0 // which fruit is on show
+  let current = 0 // the fruit this section wants
   let gone = false
-  const fan = slices.map((_, i) => (i ? 0 : 1)) // how far each fruit has fanned in, 0 to 1
+  // one swap at a time: 'shown' gives way to 'next' as 'wipe' goes from 0 to 1
+  let shown = 0
+  let next = 0
+  let wipe = 0
 
   const aim = () => {
     const w = root.clientWidth
@@ -131,12 +134,16 @@ if (!calm) {
     const pull = Math.max(-0.1, Math.min(0.1, (Math.abs(y.speed) - Math.abs(x.speed)) / 14000))
     const scale = Math.max(0, zoom.at)
     fruit.style.transform = `translate(${x.at - size / 2}px, ${y.at - size / 2}px) scale(${scale * (1 - pull)}, ${scale * (1 + pull)}) rotate(${turn.at}deg)`
-    // the next fruit fans in over the last one, like a clock hand going round
-    const full = fan.lastIndexOf(1)
+    // the next fruit fans in like a clock hand and the old one is cut away under it, so no old color is left behind
+    const angle = wipe ** 1.4 * 360
+    const swapping = next !== shown
+    const back = next < shown // going up the page, the hand turns the other way
     slices.forEach((img, i) => {
-      const p = ease(fan[i])
-      img.style.visibility = i >= full && p > 0 ? 'visible' : 'hidden'
-      const mask = p > 0 && p < 1 ? `conic-gradient(#000 ${p * 360}deg, transparent ${p * 360 + 0.6}deg)` : 'none'
+      const coming = swapping && i === next
+      img.style.visibility = i === shown || coming ? 'visible' : 'hidden'
+      let mask = 'none'
+      if (coming) mask = back ? `conic-gradient(transparent ${360 - angle}deg, #000 0)` : `conic-gradient(#000 ${angle}deg, transparent 0)`
+      else if (swapping && i === shown) mask = back ? `conic-gradient(#000 ${360 - angle}deg, transparent 0)` : `conic-gradient(transparent ${angle}deg, #000 0)`
       img.style.webkitMaskImage = mask
       img.style.maskImage = mask
     })
@@ -203,17 +210,15 @@ if (!calm) {
     last = now
     aim()
     for (let i = 0; i < 4; i++) springs.forEach((s) => step(s, dt / 4))
-    let fanning = false
-    fan.forEach((p, i) => {
-      if (!i) return
-      const to = i <= current ? 1 : 0
-      fan[i] = to > p ? Math.min(1, p + dt / 0.5) : Math.max(0, p - dt / 0.5)
-      if (fan[i] !== to) fanning = true
-    })
+    if (next === shown && current !== shown) next = current
+    if (next !== shown) {
+      wipe += dt / (current === next ? 0.45 : 0.15) // hurries if the page has already moved on
+      if (wipe >= 1) { shown = next; wipe = 0 }
+    }
     drawFruit()
     drawJuice(dt)
     const still = springs.every((s) => Math.abs(s.to - s.at) < 0.002 * (s === zoom ? 1 : 100) && Math.abs(s.speed) < (s === zoom ? 0.01 : 1))
-    if (still && !fanning && !drops.length) { running = false; return }
+    if (still && shown === current && !drops.length) { running = false; return }
     requestAnimationFrame(frame)
   }
   function wake() {

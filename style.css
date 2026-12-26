@@ -160,6 +160,7 @@ details[open]::details-content { height: auto; }
 .on .seg { fill: var(--c); }
 .pop { transform-box: view-box; transform-origin: 0 0; }
 .on .pop { animation: pop .8s var(--spring); }
+.week .pop { animation: none; }
 @keyframes pop { from { transform: scale(.55); } }
 .slice.full { animation: whirl 1.5s var(--spring); }
 @keyframes whirl { from { rotate: -300deg; scale: .8; } }
