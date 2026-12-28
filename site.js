@@ -81,7 +81,7 @@ if (!calm) {
   const slices = [...fruit.children]
   const title = document.querySelector('h1')
   const topics = [...document.querySelectorAll('.topic')]
-  const JUICE = ['#ff7a00', '#ff2d55', '#7ed321', '#ffd91a', '#ff4d6d']
+  const JUICE = ['#ff7a00', '#ff2d55', '#7ed321', '#ffd91a', '#ff4d6d', '#e4ec5c', '#ff6a1a']
 
   // on phones the whole topic is one pane of glass, so text stays readable over the fruit
   const panes = () => topics.forEach((t) => t.querySelector('.text').classList.toggle('glass', phone.matches))

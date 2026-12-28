@@ -17,6 +17,8 @@
 :root[data-look=movement] { --bg: #dcf76e; --ink: #10290a; --rim: rgb(255 255 255 / .9); }
 :root[data-look=stress] { --bg: #93e3d2; --ink: #03312b; --rim: rgb(255 255 255 / .9); }
 :root[data-look=outdoors] { --bg: #ffb9c4; --ink: #3a0713; --rim: rgb(255 255 255 / .9); }
+:root[data-look=water] { --bg: #7fd0ff; --ink: #04263d; --rim: rgb(255 255 255 / .9); }
+:root[data-look=toxins] { --bg: #2a1466; --ink: #f3ecff; --tint: 74%; }
 :root[data-look=natural] { --bg: #f54e1e; --ink: #1f0600; }
 :root[data-look=coaching] { --bg: #c9b6ff; --ink: #1d0b45; --rim: rgb(255 255 255 / .9); }
 :root[data-look=prevention] { --bg: #04331f; --ink: #f0ffe0; --tint: 66%; }
@@ -90,7 +92,13 @@ h1 b { font-family: Shrikhand, serif; font-size: 1.16em; letter-spacing: -.01em;
 #sleep h2 { font-family: Caprasimo, serif; letter-spacing: -.02em; }
 #movement h2 { font-family: Racing, sans-serif; font-size: clamp(60px, 10.5vw, 172px); line-height: .88; }
 #stress h2 { font-family: Bagel, sans-serif; }
-#outdoors h2 { font-family: Bowlby, sans-serif; font-size: clamp(44px, 7.8vw, 126px); letter-spacing: -.03em; }
+#outdoors h2 { font-family: Bowlby, sans-serif; font-size: clamp(36px, 5.2vw, 84px); letter-spacing: -.03em; }
+#water h2 { font-family: Shrikhand, serif; font-size: clamp(48px, 7.2vw, 118px); margin-bottom: 26px; }
+#toxins h2 { font-family: Dela, sans-serif; font-size: clamp(38px, 5vw, 84px); letter-spacing: -.04em; margin-bottom: 24px; }
+#toxins ul { max-width: 36em; gap: 10px; margin-top: 16px; }
+#toxins .glass { padding-block: 26px 22px; }
+#toxins .src { margin-top: 14px; }
+.topic .note { margin-top: 18px; }
 
 .natural, .coaching, .prevention, .conditions, .today, footer { width: min(1320px, 100% - 64px); margin-inline: auto; }
 .natural { min-height: 100vh; padding: 140px 0; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
@@ -111,7 +119,7 @@ h1 b { font-family: Shrikhand, serif; font-size: 1.16em; letter-spacing: -.01em;
 .facts h3 { margin-bottom: 14px; font: 400 34px/1.1 Caprasimo, serif; }
 
 .prevention { padding: 160px 0 190px; }
-.prevention h2 { font-family: Dela, sans-serif; letter-spacing: -.04em; color: #c8f04a; margin-bottom: 34px; }
+.prevention h2 { font-family: Dela, sans-serif; letter-spacing: -.04em; font-size: clamp(40px, 6.6vw, 108px); color: #c8f04a; margin-bottom: 34px; }
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 70px; }
 .bento article { padding: 34px 36px 30px; display: flex; flex-direction: column; }
 .bento h3 { margin-bottom: 18px; font: 400 44px/1 Bagel, sans-serif; color: #c8f04a; }
@@ -205,6 +213,8 @@ footer p + p { max-width: 44em; }
 #movement { --wx: -70vw; --wy: 0; --wr: 0deg; --ws: 1; --gap: 90ms; }
 #stress { --wy: 1em; --wr: 0deg; --ws: .3; }
 #outdoors { --wy: -1.6em; --wr: -14deg; --ws: 1; }
+#water { --wy: -1.2em; --wr: 0deg; --ws: 1; --gap: 110ms; }
+#toxins { --wy: 0; --wr: 10deg; --ws: 1.6; }
 .natural { --wy: 0; --wr: 0deg; --ws: 1.7; --gap: 60ms; }
 .natural b { --ws: 3.2; --wr: -24deg; }
 .natural b .word { transition-delay: .65s; }
